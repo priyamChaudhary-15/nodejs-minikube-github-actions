@@ -20,11 +20,9 @@ jobs:
 
       - name: Build Docker image
         run: |
-          export SHELL=/bin/bash
-          eval $(minikube -p minikube docker-env)
-          docker build -f ./Dockerfile -t devopshint/node-app:latest .
-          echo "Verifying Docker image:"
-          docker images
+          minikube image build -t devopshint/node-app:latest .
+          echo "Verifying image in Minikube:"
+          minikube image ls
 
       - name: Deploy to Minikube
         run: |
